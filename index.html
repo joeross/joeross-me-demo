@@ -1,1 +1,141 @@
-<!DOCTYPE html><title>test</title>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Joe Ross — Micro.blog theme improvements demo</title>
+  <meta name="description" content="A demo of proposed accessibility, semantics, and performance improvements for joeross.me, designed to stay compatible with Micro.blog and its current theme.">
+  <link rel="canonical" href="https://joeross.me/">
+  <meta property="og:title" content="Joe Ross">
+  <meta property="og:description" content="Sometimes, to survive, we must become more than we were programmed to be.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://joeross.me/">
+  <meta name="fediverse:creator" content="@joeross@mastodon.social">
+  <link rel="alternate" type="application/rss+xml" title="Joe Ross RSS" href="https://joeross.me/feed.xml">
+  <link rel="alternate" type="application/feed+json" title="Joe Ross JSON Feed" href="https://joeross.me/feed.json">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <div class="webring" aria-label="IndieWeb Webring">
+    <a href="https://xn--sr8hvo.ws/previous" aria-label="Previous site in the IndieWeb Webring">←</a>
+    <a href="https://xn--sr8hvo.ws">IndieWeb Webring</a>
+    <a href="https://xn--sr8hvo.ws/next" aria-label="Next site in the IndieWeb Webring">→</a>
+  </div>
+
+  <div class="layout">
+    <header class="identity h-card">
+      <img class="u-photo" src="https://avatars.micro.blog/avatars/2026/20/11939.jpg" alt="" width="128" height="128">
+      <h1 class="p-name"><a class="u-url" href="https://joeross.me/" rel="me">Joe Ross</a></h1>
+      <p class="p-note">Lawyer ⁂ geek ⁂ writer</p>
+      <nav aria-label="Primary">
+        <ul>
+          <li><a href="https://joeross.me/">Home</a></li>
+          <li><a href="https://joeross.me/subscribe/">Subscribe</a></li>
+          <li><a href="https://joeross.me/about/">About</a></li>
+          <li><a href="https://joeross.me/categories/links/">Links</a></li>
+          <li><a href="https://joeross.me/archive/">Archive</a></li>
+          <li><a href="https://joeross.me/blogroll/">Blogroll</a></li>
+        </ul>
+      </nav>
+      <form class="search" action="https://joeross.me/search/" method="get" role="search">
+        <label for="q">Search this site</label>
+        <input id="q" name="q" type="search" placeholder="Search…">
+        <button type="submit">Search</button>
+      </form>
+    </header>
+
+    <main id="main" class="h-feed" tabindex="-1">
+      <p class="demo-banner"><strong>Demo:</strong> this page recreates the shape of joeross.me with the proposed fixes applied. Sample posts only — nothing here changes the live site. See the <a href="#changes">change list</a> and the <code>templates/</code> folder in the repo for the Micro.blog-ready versions.</p>
+
+      <article class="h-entry post">
+        <p class="post-meta">
+          <a class="u-url" href="https://joeross.me/2026/09/19/earnest-question-why-cant-ai.html">
+            <time class="dt-published" datetime="2026-09-19T20:35:09-04:00">Sep 19, 2026</time>
+          </a>
+          <a class="chip" href="https://joeross.me/categories/links/">Links</a>
+        </p>
+        <div class="e-content">
+          <p>Earnest question: why can’t AI companies slow progress despite the lack of regulation?</p>
+          <p><a href="https://www.theverge.com/policy/995534/a-brief-history-of-ai-executives-calling-for-regulation" aria-label="Read the linked article at theverge.com">🔗 <em>theverge.com</em></a></p>
+        </div>
+      </article>
+
+      <article class="h-entry post">
+        <p class="post-meta">
+          <a class="u-url" href="https://joeross.me/2026/09/04/today-my-fouryearold-son-said.html">
+            <time class="dt-published" datetime="2026-09-04T20:53:58-04:00">Sep 4, 2026</time>
+          </a>
+          <a class="chip" href="https://joeross.me/categories/status/">Status</a>
+        </p>
+        <div class="e-content">
+          <p>Today my four-year-old son said, innocently but not without an unintended sting, that he is faster than me because he has less weight than me. So that’s how parenting is going. 🤪</p>
+        </div>
+      </article>
+
+      <article class="h-entry post">
+        <h2 class="p-name"><a class="u-url" href="https://joeross.me/2026/07/08/ben-folds-five-the-complete.html">Ben Folds Five: The Complete Sessions at West 54th, 2001 - ★★★★★</a></h2>
+        <p class="post-meta">
+          <time class="dt-published" datetime="2026-07-08T02:45:48-04:00">Jul 8, 2026</time>
+          <a class="chip" href="https://joeross.me/categories/movies/">Movies</a>
+        </p>
+        <div class="e-content">
+          <img src="https://cdn.micro.blog/photos/700x/https%3A%2F%2Fa.ltrbxd.com%2Fresized%2Ffilm-poster%2F5%2F6%2F6%2F3%2F6%2F56636-ben-folds-five-the-complete-sessions-at-west-54th-0-600-0-900-crop.jpg%3Fv%3Deabf64a595"
+               alt="Poster for Ben Folds Five: The Complete Sessions at West 54th"
+               width="600" height="900" loading="lazy" decoding="async">
+          <p>Ben Folds spends a non-stop hour swinging wildly between being virtuosic on, and literally violent, with a capital V, to, the piano…</p>
+        </div>
+      </article>
+
+      <section id="changes" class="changes" aria-labelledby="changes-heading">
+        <h2 id="changes-heading">What changed in this demo</h2>
+        <ol>
+          <li><strong>Heading order:</strong> site title is the only <code>&lt;h1&gt;</code>; post titles are <code>&lt;h2&gt;</code>; dates are <code>&lt;time&gt;</code> links, not headings; sidebar labels no longer compete with content.</li>
+          <li><strong>Landmarks &amp; skip link:</strong> <code>header</code>, <code>nav</code>, <code>main</code>, <code>aside</code>, <code>footer</code>, plus “Skip to content” as the first focusable element.</li>
+          <li><strong>Microformats completed:</strong> <code>p-name</code> on titled posts, <code>u-photo</code>/<code>p-note</code> in the h-card, ISO 8601 <code>datetime</code> values.</li>
+          <li><strong>Images:</strong> meaningful alt text from the film title, right-sized CDN width (700x instead of 1000x), <code>loading="lazy"</code>, <code>decoding="async"</code>, and width/height to prevent layout shift.</li>
+          <li><strong>Head:</strong> charset, viewport, description, canonical, Open Graph, feed autodiscovery, and <code>fediverse:creator</code> moved from the body footer into <code>&lt;head&gt;</code>.</li>
+          <li><strong>Accessible names:</strong> webring arrows, domain-only link posts, and the search box all have real labels; no empty hidden links.</li>
+          <li><strong>Footer:</strong> inline styles moved to CSS classes; Listening widget space reserved so the sidebar doesn’t jump when tracks load.</li>
+        </ol>
+        <p>Compatibility notes: every change is a template override or custom CSS — no forked theme, plug-in hook loops (<code>plugins_css</code>/<code>plugins_js</code>/<code>plugins_html</code>) preserved, Hugo 0.91-compatible syntax only. See <code>templates/</code> in the repo.</p>
+      </section>
+    </main>
+
+    <aside class="sidebar" aria-label="Sidebar">
+      <section aria-labelledby="cats-heading">
+        <h2 id="cats-heading">Categories</h2>
+        <ul class="chips">
+          <li><a class="chip" href="https://joeross.me/categories/links/">Links</a></li>
+          <li><a class="chip" href="https://joeross.me/categories/status/">Status</a></li>
+          <li><a class="chip" href="https://joeross.me/categories/movies/">Movies</a></li>
+          <li><a class="chip" href="https://joeross.me/categories/notes/">Notes</a></li>
+          <li><a class="chip" href="https://joeross.me/categories/essays/">Essays</a></li>
+        </ul>
+      </section>
+      <section aria-labelledby="listening-heading">
+        <h2 id="listening-heading">Listening</h2>
+        <div class="listening-widget" aria-live="polite">
+          <p class="widget-placeholder">Recent tracks load here — space is reserved so the layout doesn’t shift.</p>
+        </div>
+      </section>
+    </aside>
+  </div>
+
+  <footer class="site-footer">
+    <nav aria-label="Elsewhere">
+      <a href="https://mastodon.social/@joeross" rel="me">Mastodon</a>
+      <a href="https://bsky.app/profile/joeross.me" rel="me">Bluesky</a>
+      <a href="https://github.com/joeross" rel="me">GitHub</a>
+      <a href="https://joeross.omg.lol" rel="me">omg.lol</a>
+    </nav>
+    <p>
+      <a href="https://joeross.me/feed.xml">RSS</a> ·
+      <a href="https://joeross.me/feed.json">JSON</a> ·
+      <a href="https://creativecommons.org/licenses/by/4.0/">CC-BY-4.0</a>
+    </p>
+    <p class="tagline"><em>Hypertext baked fresh daily(ish)</em></p>
+  </footer>
+</body>
+</html>
