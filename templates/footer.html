@@ -1,0 +1,17 @@
+{{/* layouts/partials/footer.html — no inline styles, no hidden empty links.
+     rel="me" links are visible with real text; fediverse:creator lives in head.html. */}}
+<footer class="site-footer">
+  <nav aria-label="Elsewhere">
+    <a href="https://mastodon.social/@joeross" rel="me">Mastodon</a>
+    <a href="https://bsky.app/profile/joeross.me" rel="me">Bluesky</a>
+    <a href="https://github.com/joeross" rel="me">GitHub</a>
+    <a href="https://joeross.omg.lol" rel="me">omg.lol</a>
+    <a href="https://listenbrainz.org/user/joeross/" rel="me">ListenBrainz</a>
+  </nav>
+  <p>
+    <a href="{{ "feed.xml" | absURL }}">RSS</a> ·
+    <a href="{{ "feed.json" | absURL }}">JSON</a> ·
+    <a href="https://creativecommons.org/licenses/by/4.0/">CC-BY-4.0</a>
+  </p>
+  <p class="tagline"><em>Hypertext baked fresh daily(ish)</em></p>
+</footer>
