@@ -1,0 +1,35 @@
+/* Custom CSS additions — replaces footer inline styles, adds focus
+   visibility, skip link, and reduced-motion support. Paste into
+   Micro.blog Design → Custom CSS (no template override needed). */
+
+.skip-link {
+  position: absolute;
+  left: -9999px;
+  top: 0;
+  padding: 0.5rem 1rem;
+  z-index: 10;
+}
+.skip-link:focus { left: 0; }
+
+a:focus-visible, button:focus-visible, input:focus-visible {
+  outline: 3px solid currentColor;
+  outline-offset: 2px;
+}
+
+.site-footer { text-align: center; font-size: 0.92em; }
+.site-footer nav a { margin: 0 0.5rem; }
+.site-footer .tagline {
+  display: inline-block;
+  background: rgba(156, 163, 175, 0.12);
+  padding: 0.5rem 1rem;
+  border-radius: 8px;
+}
+
+/* Reserve space for the Listening widget so the sidebar doesn't jump */
+.listening-widget { min-height: 7.5rem; }
+
+.post img { max-width: 100%; height: auto; }
+
+@media (prefers-reduced-motion: reduce) {
+  * { animation: none !important; transition: none !important; }
+}
