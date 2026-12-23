@@ -1,0 +1,18 @@
+{{/* List-view post item: title is the heading, date is a <time> link.
+     Use from layouts/_default/list.html and layouts/index.html via a partial. */}}
+<article class="h-entry post">
+  {{ if .Title }}
+    <h2 class="p-name"><a class="u-url" href="{{ .Permalink }}">{{ .Title }}</a></h2>
+  {{ end }}
+  <p class="post-meta">
+    <a class="u-url" href="{{ .Permalink }}">
+      <time class="dt-published" datetime="{{ .Date.Format "2006-01-02T15:04:05Z07:00" }}">{{ .Date.Format "Jan 2, 2006" }}</time>
+    </a>
+    {{ range .Params.categories }}
+      <a class="chip" href="{{ "/categories/" | absURL }}{{ . | urlize }}/">{{ . }}</a>
+    {{ end }}
+  </p>
+  <div class="e-content">
+    {{ .Content }}
+  </div>
+</article>
