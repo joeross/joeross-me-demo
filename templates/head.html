@@ -1,0 +1,25 @@
+{{/* layouts/partials/head.html — override only; keep plug-in hooks intact */}}
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{ if .IsHome }}{{ .Site.Title }}{{ else }}{{ .Title }} - {{ .Site.Title }}{{ end }}</title>
+{{ with .Site.Params.description }}<meta name="description" content="{{ . }}">{{ end }}
+<link rel="canonical" href="{{ .Permalink }}">
+<meta property="og:title" content="{{ .Title }}">
+<meta property="og:type" content="{{ if .IsPage }}article{{ else }}website{{ end }}">
+<meta property="og:url" content="{{ .Permalink }}">
+{{ with .Site.Params.description }}<meta property="og:description" content="{{ . }}">{{ end }}
+<meta name="fediverse:creator" content="@joeross@mastodon.social">
+<link rel="alternate" type="application/rss+xml" title="{{ .Site.Title }} RSS" href="{{ "feed.xml" | absURL }}">
+<link rel="alternate" type="application/feed+json" title="{{ .Site.Title }} JSON Feed" href="{{ "feed.json" | absURL }}">
+<link rel="shortcut icon" href="https://micro.blog/{{ .Site.Author.username }}/favicon.png" type="image/x-icon">
+
+{{/* Micro.blog plug-in hooks — do not remove; plug-ins inject CSS/JS/partials here */}}
+{{ range .Site.Params.plugins_css }}
+  <link rel="stylesheet" href="{{ . }}">
+{{ end }}
+{{ range $filename := .Site.Params.plugins_html }}
+  {{ partial $filename $ }}
+{{ end }}
+{{ range .Site.Params.plugins_js }}
+  <script src="{{ . }}"></script>
+{{ end }}
