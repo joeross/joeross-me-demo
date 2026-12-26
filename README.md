@@ -2,9 +2,9 @@
 
 A demo of proposed code improvements for [joeross.me](https://joeross.me), prepared after reviewing the live site and the [joeross.micro.blog](https://github.com/joeross/joeross.micro.blog) backup archive.
 
-**Live demo:** https://joeross.github.io/joeross-me-demo/
+**Live demo:** https://by.joeross.me/joeross-me-demo/
 
-The demo page recreates the shape of the site (identity column, post cards, sidebar) with the fixes applied, using a few sample posts. Nothing here changes the live site.
+The demo page recreates the current look of joeross.me — identity column, post cards, right sidebar, typography, and colors — using the twelve most recent posts, with the fixes applied underneath. The stylesheet is hand-written to match the live site's measured layout and palette rather than copying the theme's CSS. Nothing here changes the live site.
 
 ## What's in here
 
