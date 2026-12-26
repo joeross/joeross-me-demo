@@ -3,139 +3,499 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Joe Ross — Micro.blog theme improvements demo</title>
-  <meta name="description" content="A demo of proposed accessibility, semantics, and performance improvements for joeross.me, designed to stay compatible with Micro.blog and its current theme.">
+  <title>Joe Ross</title>
+  <meta name="description" content="Sometimes, to survive, we must become more than we were programmed to be.">
   <link rel="canonical" href="https://joeross.me/">
-  <meta property="og:title" content="Joe Ross">
-  <meta property="og:description" content="Sometimes, to survive, we must become more than we were programmed to be.">
-  <meta property="og:type" content="website">
+  <meta name="theme-color" content="#3B3B3B" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#323542" media="(prefers-color-scheme: dark)">
   <meta property="og:url" content="https://joeross.me/">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Joe Ross — Sometimes, to survive, we must become more than we were programmed to be.">
+  <meta property="og:description" content="Sometimes, to survive, we must become more than we were programmed to be.">
+  <meta property="og:image" content="https://micro.blog/joeross/podcast.png">
+  <meta name="twitter:card" content="summary_large_image">
   <meta name="fediverse:creator" content="@joeross@mastodon.social">
-  <link rel="alternate" type="application/rss+xml" title="Joe Ross RSS" href="https://joeross.me/feed.xml">
-  <link rel="alternate" type="application/feed+json" title="Joe Ross JSON Feed" href="https://joeross.me/feed.json">
+  <link rel="alternate" type="application/rss+xml" title="Joe Ross" href="https://joeross.me/feed.xml">
+  <link rel="alternate" type="application/json" title="Joe Ross" href="https://joeross.me/feed.json">
+  <link rel="me" href="https://micro.blog/joeross">
+  <link rel="me" href="https://github.com/joeross">
+  <link rel="icon" type="image/png" sizes="32x32" href="https://avatars.micro.blog/avatars/2026/20/11939.jpg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:ital,wght@0,400;0,500;0,700;1,400&amp;display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.1/font/bootstrap-icons.min.css">
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
-  <a class="skip-link" href="#main">Skip to content</a>
-
-  <div class="webring" aria-label="IndieWeb Webring">
-    <a href="https://xn--sr8hvo.ws/previous" aria-label="Previous site in the IndieWeb Webring">←</a>
-    <a href="https://xn--sr8hvo.ws">IndieWeb Webring</a>
-    <a href="https://xn--sr8hvo.ws/next" aria-label="Next site in the IndieWeb Webring">→</a>
+  <a class="skip-link" href="#content">Skip to content</a>
+  <div class="bg-marquee p-2" role="region" aria-label="IndieWeb Webring">
+    <div class="marquee-track">
+      <p><a href="https://xn--sr8hvo.ws/previous" aria-label="Previous site in the IndieWeb Webring">←</a> An <a href="https://xn--sr8hvo.ws/">IndieWeb Webring</a> 🕸💍 <a href="https://xn--sr8hvo.ws/next" aria-label="Next site in the IndieWeb Webring">→</a></p>
+    </div>
   </div>
+  <p class="demo-notice">Demo of proposed theme fixes for joeross.me — same look, better semantics. <a href="#what-changed">What changed</a> · <a href="https://github.com/joeross/joeross-me-demo">Repo</a></p>
 
-  <div class="layout">
-    <header class="identity h-card">
-      <img class="u-photo" src="https://avatars.micro.blog/avatars/2026/20/11939.jpg" alt="" width="128" height="128">
-      <h1 class="p-name"><a class="u-url" href="https://joeross.me/" rel="me">Joe Ross</a></h1>
-      <p class="p-note">Lawyer ⁂ geek ⁂ writer</p>
-      <nav aria-label="Primary">
-        <ul>
-          <li><a href="https://joeross.me/">Home</a></li>
-          <li><a href="https://joeross.me/subscribe/">Subscribe</a></li>
-          <li><a href="https://joeross.me/about/">About</a></li>
-          <li><a href="https://joeross.me/categories/links/">Links</a></li>
-          <li><a href="https://joeross.me/archive/">Archive</a></li>
-          <li><a href="https://joeross.me/blogroll/">Blogroll</a></li>
-        </ul>
-      </nav>
-      <form class="search" action="https://joeross.me/search/" method="get" role="search">
-        <label for="q">Search this site</label>
-        <input id="q" name="q" type="search" placeholder="Search…">
-        <button type="submit">Search</button>
-      </form>
-    </header>
-
-    <main id="main" class="h-feed" tabindex="-1">
-      <p class="demo-banner"><strong>Demo:</strong> this page recreates the shape of joeross.me with the proposed fixes applied. Sample posts only — nothing here changes the live site. See the <a href="#changes">change list</a> and the <code>templates/</code> folder in the repo for the Micro.blog-ready versions.</p>
-
-      <article class="h-entry post">
-        <p class="post-meta">
-          <a class="u-url" href="https://joeross.me/2026/09/19/earnest-question-why-cant-ai.html">
-            <time class="dt-published" datetime="2026-09-19T20:35:09-04:00">Sep 19, 2026</time>
-          </a>
-          <a class="chip" href="https://joeross.me/categories/links/">Links</a>
-        </p>
-        <div class="e-content">
-          <p>Earnest question: why can’t AI companies slow progress despite the lack of regulation?</p>
-          <p><a href="https://www.theverge.com/policy/995534/a-brief-history-of-ai-executives-calling-for-regulation" aria-label="Read the linked article at theverge.com">🔗 <em>theverge.com</em></a></p>
+  <div class="container-xl">
+    <div class="row">
+      <header class="d-none d-md-block col-md-3 col-xl-2 pt-3" id="sidebar">
+        <div class="sticky-sidebar h-card">
+          <div class="d-flex p-2">
+            <img src="https://avatars.micro.blog/avatars/2026/20/11939.jpg" alt="Joe Ross" width="128" height="128" class="rounded-circle u-photo">
+          </div>
+          <div class="d-flex p-2">
+            <a class="no-under u-url" href="https://joeross.me/"><h1 class="card-title mb-0 p-name">Joe Ross</h1></a>
+          </div>
+          <p class="p-note visually-hidden">Sometimes, to survive, we must become more than we were programmed to be.</p>
+          <div class="p-2 d-flex social-icons">
+      <a class="icon-link" href="https://bsky.app/profile/joeross.me" target="_blank" rel="me noopener" aria-label="Joe Ross on Bluesky"><i class="bi bi-bluesky" aria-hidden="true"></i></a>
+      <a class="icon-link" href="https://github.com/joeross" target="_blank" rel="me noopener" aria-label="Joe Ross on GitHub"><i class="bi bi-github" aria-hidden="true"></i></a>
+      <a class="icon-link" href="https://last.fm/user/joerossFM" target="_blank" rel="me noopener" aria-label="Joe Ross on Last.fm"><svg width="1rem" height="1rem" viewBox="0 0 112.195 112.195" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false"><defs><mask id="lastfm-mask"><rect width="112.195" height="112.195" fill="white"/><path d="M80.487,52.141c-6.203-1.849-8.412-2.874-8.412-4.922c0-3.416,4.937-4.702,5.497-4.79 c3.139-0.465,7.072,1.173,8.34,4.99l8.44-2.553c-2.65-8.385-10.487-12.099-18.099-10.975 c-7.788,1.146-12.782,6.786-12.782,13.327c0,8.8,8.244,11.332,14.43,13.181c6.509,1.944,8.401,2.637,8.401,5.023 c0,2.016-1.196,3.895-4.374,4.735c-6.32,1.664-14.586-0.672-16.887-4.523c-1.351-2.261-2.733-5.203-4.001-8.53 c-3.766-9.866-8.926-23.371-23.764-23.371c-7.731,0-21.851,3.743-21.851,24.868c0,8.744,7.481,19.613,21.578,19.613 c11.829,0,13.888-4.32,14.358-5.085l-3.861-7.555c-0.098,0.138-3.692,4.936-10.497,4.936c-11.107,0-12.735-11.776-12.735-11.909 c0-10.967,4.687-16.238,13.008-16.238c8.094,0,11.382,7.04,15.48,17.759c1.397,3.683,2.922,6.966,4.65,9.865 c3.657,6.116,11.55,8.091,19.473,8.091c2.418,0,5.2,0.137,7.351-0.432c7.093-1.878,10.905-6.178,10.905-12.224 C95.137,56.218,86.852,54.044,80.487,52.141z" fill="black"/></mask></defs><path style="fill:currentColor" d="M112.195,56.097c0,30.983-25.114,56.099-56.097,56.099 C25.115,112.195,0,87.08,0,56.097C0,25.117,25.115,0,56.099,0C87.081,0,112.195,25.117,112.195,56.097z" mask="url(#lastfm-mask)"/></svg></a>
+      <a class="icon-link" href="https://letterboxd.com/joeross" target="_blank" rel="me noopener" aria-label="Joe Ross on Letterboxd"><svg width="1rem" height="1rem" viewBox="0 0 500 500" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false"><defs><mask id="letterboxd-mask"><rect width="500" height="500" fill="white"/><g transform="translate(61.000000, 180.000000)"><ellipse cx="189" cy="70" rx="70.0786517" ry="70" fill="black"/><ellipse cx="307.921348" cy="70" rx="70.0786517" ry="70" fill="black"/><ellipse cx="70.0786517" cy="70" rx="70.0786517" ry="70" fill="black"/><path d="M129.539326,107.063108 C122.810493,96.3149291 118.921348,83.611134 118.921348,70 C118.921348,56.388866 122.810493,43.6850709 129.539326,32.9368922 C136.268159,43.6850709 140.157303,56.388866 140.157303,70 C140.157303,83.611134 136.268159,96.3149291 129.539326,107.063108 L129.539326,107.063108 Z" fill="white"/><path d="M248.460674,32.9368922 C255.189507,43.6850709 259.078652,56.388866 259.078652,70 C259.078652,83.611134 255.189507,96.3149291 248.460674,107.063108 C241.731841,96.3149291 237.842697,83.611134 237.842697,70 C237.842697,56.388866 241.731841,43.6850709 248.460674,32.9368922 L248.460674,32.9368922 Z" fill="white"/></g></mask></defs><circle fill="currentColor" cx="250" cy="250" r="250" mask="url(#letterboxd-mask)"/></svg></a>
+      <a class="icon-link" href="https://tumblr.joeross.me/" target="_blank" rel="me noopener" aria-label="Joe Ross on Tumblr"><svg width="1rem" height="1rem" viewBox="-4 0 20 20" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false"><path d="M11.00148,15.975 L12,18.827 C11.622944,19.358 9.91209,19.973 8.376708,19.998 C3.82592,20.073 2.088955,16.895 2.088955,14.657 L2.088955,8 L0,8 L0,5.539 C3.169989,4.445 3.931413,1.708 4.110018,0.149 C4.122552,0.042 4.210288,0 4.261467,0 L7.311341,0 L7.311341,5 L11.489251,5 L11.489251,8 L7.311341,8 L7.311341,14.349 C7.311341,15.195 7.646619,16.363 9.318827,16.32 C9.873444,16.307 10.612934,16.152 11.00148,15.975" fill="currentColor"/></svg></a>
+      <a class="icon-link" href="https://mastodon.social/@joeross" target="_blank" rel="me noopener" aria-label="Joe Ross on Mastodon"><i class="bi bi-mastodon" aria-hidden="true"></i></a>
+          </div>
+          <nav aria-label="Primary">
+            <ul class="pt-2 nav-list">
+        <li class="px-2 mb-3"><a class="home-active" href="https://joeross.me/" aria-current="page">Home</a></li>
+        <li class="px-2 mb-3"><a class="" href="https://joeross.me/subscribe/">Subscribe</a></li>
+        <li class="px-2 mb-3"><a class="" href="https://joeross.me/about/">About</a></li>
+        <li class="px-2 mb-3"><a class="" href="https://joeross.me/categories/links/">Links</a></li>
+        <li class="px-2 mb-3"><a class="" href="https://joeross.me/archive/">Archive</a></li>
+        <li class="px-2 mb-3"><a class="" href="https://joeross.me/blogroll/">Blogroll</a></li>
+            </ul>
+          </nav>
         </div>
-      </article>
+      </header>
 
-      <article class="h-entry post">
-        <p class="post-meta">
-          <a class="u-url" href="https://joeross.me/2026/09/04/today-my-fouryearold-son-said.html">
-            <time class="dt-published" datetime="2026-09-04T20:53:58-04:00">Sep 4, 2026</time>
-          </a>
-          <a class="chip" href="https://joeross.me/categories/status/">Status</a>
-        </p>
-        <div class="e-content">
-          <p>Today my four-year-old son said, innocently but not without an unintended sting, that he is faster than me because he has less weight than me. So that’s how parenting is going. 🤪</p>
+      <main class="col pt-3" id="content">
+        <div class="d-block d-md-none mb-4">
+          <div class="d-flex p-2">
+            <img src="https://avatars.micro.blog/avatars/2026/20/11939.jpg" alt="Joe Ross" width="128" height="128" class="rounded-circle">
+          </div>
+          <div class="d-flex p-2">
+            <a class="no-under" href="https://joeross.me/"><span class="card-title mb-0 site-title-mobile">Joe Ross</span></a>
+          </div>
+          <div class="p-2 d-flex social-icons">
+      <a class="icon-link" href="https://bsky.app/profile/joeross.me" target="_blank" rel="me noopener" aria-label="Joe Ross on Bluesky"><i class="bi bi-bluesky" aria-hidden="true"></i></a>
+      <a class="icon-link" href="https://github.com/joeross" target="_blank" rel="me noopener" aria-label="Joe Ross on GitHub"><i class="bi bi-github" aria-hidden="true"></i></a>
+      <a class="icon-link" href="https://last.fm/user/joerossFM" target="_blank" rel="me noopener" aria-label="Joe Ross on Last.fm"><svg width="1rem" height="1rem" viewBox="0 0 112.195 112.195" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false"><defs><mask id="lastfm-mask-m"><rect width="112.195" height="112.195" fill="white"/><path d="M80.487,52.141c-6.203-1.849-8.412-2.874-8.412-4.922c0-3.416,4.937-4.702,5.497-4.79 c3.139-0.465,7.072,1.173,8.34,4.99l8.44-2.553c-2.65-8.385-10.487-12.099-18.099-10.975 c-7.788,1.146-12.782,6.786-12.782,13.327c0,8.8,8.244,11.332,14.43,13.181c6.509,1.944,8.401,2.637,8.401,5.023 c0,2.016-1.196,3.895-4.374,4.735c-6.32,1.664-14.586-0.672-16.887-4.523c-1.351-2.261-2.733-5.203-4.001-8.53 c-3.766-9.866-8.926-23.371-23.764-23.371c-7.731,0-21.851,3.743-21.851,24.868c0,8.744,7.481,19.613,21.578,19.613 c11.829,0,13.888-4.32,14.358-5.085l-3.861-7.555c-0.098,0.138-3.692,4.936-10.497,4.936c-11.107,0-12.735-11.776-12.735-11.909 c0-10.967,4.687-16.238,13.008-16.238c8.094,0,11.382,7.04,15.48,17.759c1.397,3.683,2.922,6.966,4.65,9.865 c3.657,6.116,11.55,8.091,19.473,8.091c2.418,0,5.2,0.137,7.351-0.432c7.093-1.878,10.905-6.178,10.905-12.224 C95.137,56.218,86.852,54.044,80.487,52.141z" fill="black"/></mask></defs><path style="fill:currentColor" d="M112.195,56.097c0,30.983-25.114,56.099-56.097,56.099 C25.115,112.195,0,87.08,0,56.097C0,25.117,25.115,0,56.099,0C87.081,0,112.195,25.117,112.195,56.097z" mask="url(#lastfm-mask-m)"/></svg></a>
+      <a class="icon-link" href="https://letterboxd.com/joeross" target="_blank" rel="me noopener" aria-label="Joe Ross on Letterboxd"><svg width="1rem" height="1rem" viewBox="0 0 500 500" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false"><defs><mask id="letterboxd-mask-m"><rect width="500" height="500" fill="white"/><g transform="translate(61.000000, 180.000000)"><ellipse cx="189" cy="70" rx="70.0786517" ry="70" fill="black"/><ellipse cx="307.921348" cy="70" rx="70.0786517" ry="70" fill="black"/><ellipse cx="70.0786517" cy="70" rx="70.0786517" ry="70" fill="black"/><path d="M129.539326,107.063108 C122.810493,96.3149291 118.921348,83.611134 118.921348,70 C118.921348,56.388866 122.810493,43.6850709 129.539326,32.9368922 C136.268159,43.6850709 140.157303,56.388866 140.157303,70 C140.157303,83.611134 136.268159,96.3149291 129.539326,107.063108 L129.539326,107.063108 Z" fill="white"/><path d="M248.460674,32.9368922 C255.189507,43.6850709 259.078652,56.388866 259.078652,70 C259.078652,83.611134 255.189507,96.3149291 248.460674,107.063108 C241.731841,96.3149291 237.842697,83.611134 237.842697,70 C237.842697,56.388866 241.731841,43.6850709 248.460674,32.9368922 L248.460674,32.9368922 Z" fill="white"/></g></mask></defs><circle fill="currentColor" cx="250" cy="250" r="250" mask="url(#letterboxd-mask-m)"/></svg></a>
+      <a class="icon-link" href="https://tumblr.joeross.me/" target="_blank" rel="me noopener" aria-label="Joe Ross on Tumblr"><svg width="1rem" height="1rem" viewBox="-4 0 20 20" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false"><path d="M11.00148,15.975 L12,18.827 C11.622944,19.358 9.91209,19.973 8.376708,19.998 C3.82592,20.073 2.088955,16.895 2.088955,14.657 L2.088955,8 L0,8 L0,5.539 C3.169989,4.445 3.931413,1.708 4.110018,0.149 C4.122552,0.042 4.210288,0 4.261467,0 L7.311341,0 L7.311341,5 L11.489251,5 L11.489251,8 L7.311341,8 L7.311341,14.349 C7.311341,15.195 7.646619,16.363 9.318827,16.32 C9.873444,16.307 10.612934,16.152 11.00148,15.975" fill="currentColor"/></svg></a>
+      <a class="icon-link" href="https://mastodon.social/@joeross" target="_blank" rel="me noopener" aria-label="Joe Ross on Mastodon"><i class="bi bi-mastodon" aria-hidden="true"></i></a>
+          </div>
+          <nav aria-label="Primary">
+            <ul class="pt-2 nav-list">
+        <li class="px-2 mb-3"><a class="home-active" href="https://joeross.me/" aria-current="page">Home</a></li>
+        <li class="px-2 mb-3"><a class="" href="https://joeross.me/subscribe/">Subscribe</a></li>
+        <li class="px-2 mb-3"><a class="" href="https://joeross.me/about/">About</a></li>
+        <li class="px-2 mb-3"><a class="" href="https://joeross.me/categories/links/">Links</a></li>
+        <li class="px-2 mb-3"><a class="" href="https://joeross.me/archive/">Archive</a></li>
+        <li class="px-2 mb-3"><a class="" href="https://joeross.me/blogroll/">Blogroll</a></li>
+            </ul>
+          </nav>
         </div>
-      </article>
 
-      <article class="h-entry post">
-        <h2 class="p-name"><a class="u-url" href="https://joeross.me/2026/07/08/ben-folds-five-the-complete.html">Ben Folds Five: The Complete Sessions at West 54th, 2001 - ★★★★★</a></h2>
-        <p class="post-meta">
-          <time class="dt-published" datetime="2026-07-08T02:45:48-04:00">Jul 8, 2026</time>
-          <a class="chip" href="https://joeross.me/categories/movies/">Movies</a>
-        </p>
-        <div class="e-content">
-          <img src="https://cdn.micro.blog/photos/700x/https%3A%2F%2Fa.ltrbxd.com%2Fresized%2Ffilm-poster%2F5%2F6%2F6%2F3%2F6%2F56636-ben-folds-five-the-complete-sessions-at-west-54th-0-600-0-900-crop.jpg%3Fv%3Deabf64a595"
-               alt="Poster for Ben Folds Five: The Complete Sessions at West 54th"
-               width="600" height="900" loading="lazy" decoding="async">
-          <p>Ben Folds spends a non-stop hour swinging wildly between being virtuosic on, and literally violent, with a capital V, to, the piano…</p>
-        </div>
-      </article>
-
-      <section id="changes" class="changes" aria-labelledby="changes-heading">
-        <h2 id="changes-heading">What changed in this demo</h2>
-        <ol>
-          <li><strong>Heading order:</strong> site title is the only <code>&lt;h1&gt;</code>; post titles are <code>&lt;h2&gt;</code>; dates are <code>&lt;time&gt;</code> links, not headings; sidebar labels no longer compete with content.</li>
-          <li><strong>Landmarks &amp; skip link:</strong> <code>header</code>, <code>nav</code>, <code>main</code>, <code>aside</code>, <code>footer</code>, plus “Skip to content” as the first focusable element.</li>
-          <li><strong>Microformats completed:</strong> <code>p-name</code> on titled posts, <code>u-photo</code>/<code>p-note</code> in the h-card, ISO 8601 <code>datetime</code> values.</li>
-          <li><strong>Images:</strong> meaningful alt text from the film title, right-sized CDN width (700x instead of 1000x), <code>loading="lazy"</code>, <code>decoding="async"</code>, and width/height to prevent layout shift.</li>
-          <li><strong>Head:</strong> charset, viewport, description, canonical, Open Graph, feed autodiscovery, and <code>fediverse:creator</code> moved from the body footer into <code>&lt;head&gt;</code>.</li>
-          <li><strong>Accessible names:</strong> webring arrows, domain-only link posts, and the search box all have real labels; no empty hidden links.</li>
-          <li><strong>Footer:</strong> inline styles moved to CSS classes; Listening widget space reserved so the sidebar doesn’t jump when tracks load.</li>
-        </ol>
-        <p>Compatibility notes: every change is a template override or custom CSS — no forked theme, plug-in hook loops (<code>plugins_css</code>/<code>plugins_js</code>/<code>plugins_html</code>) preserved, Hugo 0.91-compatible syntax only. See <code>templates/</code> in the repo.</p>
-      </section>
-    </main>
-
-    <aside class="sidebar" aria-label="Sidebar">
-      <section aria-labelledby="cats-heading">
-        <h2 id="cats-heading">Categories</h2>
-        <ul class="chips">
-          <li><a class="chip" href="https://joeross.me/categories/links/">Links</a></li>
-          <li><a class="chip" href="https://joeross.me/categories/status/">Status</a></li>
-          <li><a class="chip" href="https://joeross.me/categories/movies/">Movies</a></li>
-          <li><a class="chip" href="https://joeross.me/categories/notes/">Notes</a></li>
-          <li><a class="chip" href="https://joeross.me/categories/essays/">Essays</a></li>
-        </ul>
-      </section>
-      <section aria-labelledby="listening-heading">
-        <h2 id="listening-heading">Listening</h2>
-        <div class="listening-widget" aria-live="polite">
-          <p class="widget-placeholder">Recent tracks load here — space is reserved so the layout doesn’t shift.</p>
-        </div>
-      </section>
-    </aside>
+        <div class="d-block d-xl-none listening-block">
+          <h2 class="mt-4"><a class="no-under" href="https://last.fm/user/joerossFM" target="_blank" rel="noopener">Listening <i class="bi bi-arrow-up-right-square-fill" aria-hidden="true"></i></a></h2>
+  <div class="card listening-card">
+    <div class="album-info">
+      <img src="https://joeross.me/img/note.png" alt="" class="album-art" width="100" height="100" loading="lazy" decoding="async">
+      <div class="card-body text-center p-2">
+        <p class="listening-title"></p>
+        <p class="text-muted mb-0 listening-artist"></p>
+      </div>
+    </div>
   </div>
+          <hr class="my-5">
+        </div>
 
-  <footer class="site-footer">
-    <nav aria-label="Elsewhere">
-      <a href="https://mastodon.social/@joeross" rel="me">Mastodon</a>
-      <a href="https://bsky.app/profile/joeross.me" rel="me">Bluesky</a>
-      <a href="https://github.com/joeross" rel="me">GitHub</a>
-      <a href="https://joeross.omg.lol" rel="me">omg.lol</a>
-    </nav>
-    <p>
-      <a href="https://joeross.me/feed.xml">RSS</a> ·
-      <a href="https://joeross.me/feed.json">JSON</a> ·
-      <a href="https://creativecommons.org/licenses/by/4.0/">CC-BY-4.0</a>
-    </p>
-    <p class="tagline"><em>Hypertext baked fresh daily(ish)</em></p>
-  </footer>
+        <div class="post-list h-feed">
+  <article class="card Links mb-5 h-entry">
+    <div class="card-body">
+      <div class="mb-2 d-flex flex-wrap">
+        <span class="badge badge-primary"><a class="badge-link p-category" href="https://joeross.me/categories/links/">Links</a></span>
+      </div>
+      <div class="post-content e-content">
+<p>Earnest question:</p>
+<p>Why can’t AI companies slow progress despite the lack of regulation?</p>
+<p>Is it as simple as “we refuse to risk falling behind if no one else acts responsibly, so we won’t do it until everyone is compelled by law?”</p>
+<p><a href="https://www.theverge.com/policy/995534/a-brief-history-of-ai-executives-calling-for-regulation">🔗 <em>theverge.com</em></a></p>
+
+        
+      </div>
+      </div>
+      <div class="post-meta-container">
+        <a href="https://joeross.me/2026/09/19/earnest-question-why-cant-ai.html" class="u-url">
+          <span class="post-meta"><time class="dt-published" datetime="2026-09-19T20:35:09-04:00">Sep 19, 2026</time></span>
+        </a>
+        <div class="px-2 d-flex social-icons">
+            <a class="icon-link no-under" href="https://bsky.app/profile/did:plc:xxqlinj6dvgaz6grpxrvugj7/post/3mvvxbr4db72r" target="_blank" rel="noopener" aria-label="This post on Bluesky"><i class="bi bi-bluesky" aria-hidden="true"></i></a>
+            <a class="icon-link no-under" href="https://tumblr.joeross.me/828232986978926592" target="_blank" rel="noopener" aria-label="This post on Tumblr"><svg width="1rem" height="1rem" viewBox="-4 0 20 20" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false"><path d="M11.00148,15.975 L12,18.827 C11.622944,19.358 9.91209,19.973 8.376708,19.998 C3.82592,20.073 2.088955,16.895 2.088955,14.657 L2.088955,8 L0,8 L0,5.539 C3.169989,4.445 3.931413,1.708 4.110018,0.149 C4.122552,0.042 4.210288,0 4.261467,0 L7.311341,0 L7.311341,5 L11.489251,5 L11.489251,8 L7.311341,8 L7.311341,14.349 C7.311341,15.195 7.646619,16.363 9.318827,16.32 C9.873444,16.307 10.612934,16.152 11.00148,15.975" fill="currentColor"/></svg></a>
+        </div>
+      </div>
+    </div>
+  </article>
+  <article class="card Links mb-5 h-entry">
+    <div class="card-body">
+      <div class="mb-2 d-flex flex-wrap">
+        <span class="badge badge-primary"><a class="badge-link p-category" href="https://joeross.me/categories/links/">Links</a></span>
+      </div>
+      <div class="post-content e-content">
+<p>This is neat:</p>
+<blockquote>
+<p>The idea behind the Picard maneuver comes from the way a faster-than-light spaceship would outrun its own light. If the spaceship were going at a constant, faster-than-light speed, then another ship at rest would see two images, corresponding to two different times when light from the ship could reach them. [&hellip;]
+While the details were wrong, [Brazilian physicist Níckolas] de Aguiar Alves was impressed that the episode reproduced the core textbook idea mostly accurately. &ldquo;The main thing they got perfectly, and I think it is a great illustration.&rdquo;</p>
+</blockquote>
+<p>You can read the full paper <a href="https://arxiv.org/pdf/2608.23624">on Arxiv</a>. Time to watch <em>The Next Generation</em> again.</p>
+<p><a href="https://arstechnica.com/science/2026/09/physicist-does-the-math-on-star-treks-picard-maneuver/">🔗 <em>arstechnica.com</em></a></p>
+
+        
+      </div>
+      </div>
+      <div class="post-meta-container">
+        <a href="https://joeross.me/2026/09/17/this-is-neat-the-idea.html" class="u-url">
+          <span class="post-meta"><time class="dt-published" datetime="2026-09-17T09:24:43-04:00">Sep 17, 2026</time></span>
+        </a>
+        <div class="px-2 d-flex social-icons">
+            <a class="icon-link no-under" href="https://bsky.app/profile/did:plc:xxqlinj6dvgaz6grpxrvugj7/post/3mvpr4thfen24" target="_blank" rel="noopener" aria-label="This post on Bluesky"><i class="bi bi-bluesky" aria-hidden="true"></i></a>
+            <a class="icon-link no-under" href="https://tumblr.joeross.me/828009873084153856" target="_blank" rel="noopener" aria-label="This post on Tumblr"><svg width="1rem" height="1rem" viewBox="-4 0 20 20" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false"><path d="M11.00148,15.975 L12,18.827 C11.622944,19.358 9.91209,19.973 8.376708,19.998 C3.82592,20.073 2.088955,16.895 2.088955,14.657 L2.088955,8 L0,8 L0,5.539 C3.169989,4.445 3.931413,1.708 4.110018,0.149 C4.122552,0.042 4.210288,0 4.261467,0 L7.311341,0 L7.311341,5 L11.489251,5 L11.489251,8 L7.311341,8 L7.311341,14.349 C7.311341,15.195 7.646619,16.363 9.318827,16.32 C9.873444,16.307 10.612934,16.152 11.00148,15.975" fill="currentColor"/></svg></a>
+        </div>
+      </div>
+    </div>
+  </article>
+  <article class="card Links mb-5 h-entry">
+    <div class="card-body">
+      <div class="mb-2 d-flex flex-wrap">
+        <span class="badge badge-primary"><a class="badge-link p-category" href="https://joeross.me/categories/links/">Links</a></span>
+      </div>
+      <div class="post-content e-content">
+<p>I’m not sure who’s more gross, Netflix or Wilder’s estate:</p>
+<blockquote>
+<p>Titled <em>Wonka&rsquo;s The Golden Ticket</em>, the unscripted series uses the re-created voice of actor Gene Wilder, who played Willy Wonka in the 1971 movie, as a key part of the game. Netflix and Eureka Productions, which is behind <em>The Golden Ticket</em>, got permission from Wilder&rsquo;s estate and worked with AI company ElevenLabs to re-create the late actor&rsquo;s voice.</p>
+</blockquote>
+<p><a href="https://www.hollywoodreporter.com/tv/tv-news/netflix-willy-wonka-reality-show-ai-gene-wilder-voice-1236633800/">🔗 <em>hollywoodreporter.com</em></a></p>
+
+        
+      </div>
+      </div>
+      <div class="post-meta-container">
+        <a href="https://joeross.me/2026/09/11/im-not-sure-whos-more.html" class="u-url">
+          <span class="post-meta"><time class="dt-published" datetime="2026-09-11T23:30:13-04:00">Sep 11, 2026</time></span>
+        </a>
+        <div class="px-2 d-flex social-icons">
+            <a class="icon-link no-under" href="https://bsky.app/profile/did:plc:xxqlinj6dvgaz6grpxrvugj7/post/3mvc5gwac232g" target="_blank" rel="noopener" aria-label="This post on Bluesky"><i class="bi bi-bluesky" aria-hidden="true"></i></a>
+            <a class="icon-link no-under" href="https://tumblr.joeross.me/827519338281074688" target="_blank" rel="noopener" aria-label="This post on Tumblr"><svg width="1rem" height="1rem" viewBox="-4 0 20 20" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false"><path d="M11.00148,15.975 L12,18.827 C11.622944,19.358 9.91209,19.973 8.376708,19.998 C3.82592,20.073 2.088955,16.895 2.088955,14.657 L2.088955,8 L0,8 L0,5.539 C3.169989,4.445 3.931413,1.708 4.110018,0.149 C4.122552,0.042 4.210288,0 4.261467,0 L7.311341,0 L7.311341,5 L11.489251,5 L11.489251,8 L7.311341,8 L7.311341,14.349 C7.311341,15.195 7.646619,16.363 9.318827,16.32 C9.873444,16.307 10.612934,16.152 11.00148,15.975" fill="currentColor"/></svg></a>
+        </div>
+      </div>
+    </div>
+  </article>
+  <article class="card Status mb-5 h-entry">
+    <div class="card-body">
+      <div class="mb-2 d-flex flex-wrap">
+        <span class="badge badge-primary"><a class="badge-link p-category" href="https://joeross.me/categories/status/">Status</a></span>
+      </div>
+      <div class="post-content e-content">
+<p>Today my four-year-old son said, innocently but not without an unintended sting, that he is faster than me because he has less weight than me. So that’s how parenting is going. 🤪</p>
+
+        
+      </div>
+      </div>
+      <div class="post-meta-container">
+        <a href="https://joeross.me/2026/09/04/today-my-fouryearold-son-said.html" class="u-url">
+          <span class="post-meta"><time class="dt-published" datetime="2026-09-04T20:53:58-04:00">Sep 4, 2026</time></span>
+        </a>
+        <div class="px-2 d-flex social-icons">
+            <a class="icon-link no-under" href="https://bsky.app/profile/did:plc:xxqlinj6dvgaz6grpxrvugj7/post/3muqbdosbnb2e" target="_blank" rel="noopener" aria-label="This post on Bluesky"><i class="bi bi-bluesky" aria-hidden="true"></i></a>
+            <a class="icon-link no-under" href="https://tumblr.joeross.me/826875220116783104" target="_blank" rel="noopener" aria-label="This post on Tumblr"><svg width="1rem" height="1rem" viewBox="-4 0 20 20" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false"><path d="M11.00148,15.975 L12,18.827 C11.622944,19.358 9.91209,19.973 8.376708,19.998 C3.82592,20.073 2.088955,16.895 2.088955,14.657 L2.088955,8 L0,8 L0,5.539 C3.169989,4.445 3.931413,1.708 4.110018,0.149 C4.122552,0.042 4.210288,0 4.261467,0 L7.311341,0 L7.311341,5 L11.489251,5 L11.489251,8 L7.311341,8 L7.311341,14.349 C7.311341,15.195 7.646619,16.363 9.318827,16.32 C9.873444,16.307 10.612934,16.152 11.00148,15.975" fill="currentColor"/></svg></a>
+            <a class="icon-link no-under" href="https://bsky.app/profile/did:plc:xxqlinj6dvgaz6grpxrvugj7/post/3mrzdhwq3wd24" target="_blank" rel="noopener" aria-label="This post on Bluesky"><i class="bi bi-bluesky" aria-hidden="true"></i></a>
+            <a class="icon-link no-under" href="https://tumblr.joeross.me/823743115261296640" target="_blank" rel="noopener" aria-label="This post on Tumblr"><svg width="1rem" height="1rem" viewBox="-4 0 20 20" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false"><path d="M11.00148,15.975 L12,18.827 C11.622944,19.358 9.91209,19.973 8.376708,19.998 C3.82592,20.073 2.088955,16.895 2.088955,14.657 L2.088955,8 L0,8 L0,5.539 C3.169989,4.445 3.931413,1.708 4.110018,0.149 C4.122552,0.042 4.210288,0 4.261467,0 L7.311341,0 L7.311341,5 L11.489251,5 L11.489251,8 L7.311341,8 L7.311341,14.349 C7.311341,15.195 7.646619,16.363 9.318827,16.32 C9.873444,16.307 10.612934,16.152 11.00148,15.975" fill="currentColor"/></svg></a>
+        </div>
+      </div>
+    </div>
+  </article>
+  <article class="card Links mb-5 h-entry">
+    <div class="card-body">
+      <div class="mb-2 d-flex flex-wrap">
+        <span class="badge badge-primary"><a class="badge-link p-category" href="https://joeross.me/categories/links/">Links</a></span>
+      </div>
+      <div class="post-content e-content">
+<p>Of course, just as I consider going all-in on Tapo and Kasa, they abandon one of their most useful features, IFTTT support, for more AI garbage.</p>
+<p><a href="https://www.tp-link.com/us/support/faq/5154/">🔗 <em>tp-link.com</em></a></p>
+
+        
+      </div>
+      </div>
+      <div class="post-meta-container">
+        <a href="https://joeross.me/2026/07/27/of-course-just-as-i.html" class="u-url">
+          <span class="post-meta"><time class="dt-published" datetime="2026-07-27T21:27:12-04:00">Jul 27, 2026</time></span>
+        </a>
+        <div class="px-2 d-flex social-icons">
+            <a class="icon-link no-under" href="https://bsky.app/profile/did:plc:xxqlinj6dvgaz6grpxrvugj7/post/3mroazsbw2s2a" target="_blank" rel="noopener" aria-label="This post on Bluesky"><i class="bi bi-bluesky" aria-hidden="true"></i></a>
+            <a class="icon-link no-under" href="https://tumblr.joeross.me/823344048621469696" target="_blank" rel="noopener" aria-label="This post on Tumblr"><svg width="1rem" height="1rem" viewBox="-4 0 20 20" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false"><path d="M11.00148,15.975 L12,18.827 C11.622944,19.358 9.91209,19.973 8.376708,19.998 C3.82592,20.073 2.088955,16.895 2.088955,14.657 L2.088955,8 L0,8 L0,5.539 C3.169989,4.445 3.931413,1.708 4.110018,0.149 C4.122552,0.042 4.210288,0 4.261467,0 L7.311341,0 L7.311341,5 L11.489251,5 L11.489251,8 L7.311341,8 L7.311341,14.349 C7.311341,15.195 7.646619,16.363 9.318827,16.32 C9.873444,16.307 10.612934,16.152 11.00148,15.975" fill="currentColor"/></svg></a>
+        </div>
+      </div>
+    </div>
+  </article>
+  <article class="card Movies mb-5 h-entry">
+    <div class="post-image">
+      <img src="https://a.ltrbxd.com/resized/film-poster/5/6/6/3/6/56636-ben-folds-five-the-complete-sessions-at-west-54th-0-600-0-900-crop.jpg?v=eabf64a595" class="card-img-top" alt="Poster for Ben Folds Five: The Complete Sessions at West 54th, 2001" width="600" height="900" loading="lazy" decoding="async">
+    </div>
+    <div class="card-body">
+      <div class="mb-2 d-flex flex-wrap">
+        <span class="badge badge-primary"><a class="badge-link p-category" href="https://joeross.me/categories/movies/">Movies</a></span>
+      </div>
+      <h2 class="card-title p-name"><a class="no-under" href="https://joeross.me/2026/07/08/ben-folds-five-the-complete.html">Ben Folds Five: The Complete Sessions at West 54th, 2001 - ★★★★★</a></h2>
+      <div class="post-content e-content">
+<p>Ben Folds spends a non-stop hour swinging wildly between being virtuosic on, and literally violent, with a capital V, to, the piano, while he and his bandmates tear through 15 absolutely unskippable 90s bangers as if they share one brain, twelve limbs, and three perfectly synchronized hearts. Top it all off with a bunch of dancing dudes showing up about halfway through the set in the back of every shot of Ben Folds, looking EXACTLY like every bully I ever had, singing every single word of every single song with a big innocent smile, and busting moves like they’re in a jazzy Gen X dance-off.</p>
+
+        
+      </div>
+      </div>
+      <div class="post-meta-container">
+        <a href="https://joeross.me/2026/07/08/ben-folds-five-the-complete.html" class="u-url">
+          <span class="post-meta"><time class="dt-published" datetime="2026-07-08T02:45:48-04:00">Jul 8, 2026</time></span>
+        </a>
+        <div class="px-2 d-flex social-icons">
+            <a class="icon-link no-under" href="https://bsky.app/profile/did:plc:xxqlinj6dvgaz6grpxrvugj7/post/3mq4jjrl5zj2r" target="_blank" rel="noopener" aria-label="This post on Bluesky"><i class="bi bi-bluesky" aria-hidden="true"></i></a>
+            <a class="icon-link no-under" href="https://tumblr.joeross.me/821552177248190464" target="_blank" rel="noopener" aria-label="This post on Tumblr"><svg width="1rem" height="1rem" viewBox="-4 0 20 20" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false"><path d="M11.00148,15.975 L12,18.827 C11.622944,19.358 9.91209,19.973 8.376708,19.998 C3.82592,20.073 2.088955,16.895 2.088955,14.657 L2.088955,8 L0,8 L0,5.539 C3.169989,4.445 3.931413,1.708 4.110018,0.149 C4.122552,0.042 4.210288,0 4.261467,0 L7.311341,0 L7.311341,5 L11.489251,5 L11.489251,8 L7.311341,8 L7.311341,14.349 C7.311341,15.195 7.646619,16.363 9.318827,16.32 C9.873444,16.307 10.612934,16.152 11.00148,15.975" fill="currentColor"/></svg></a>
+        </div>
+      </div>
+    </div>
+  </article>
+  <article class="card Links mb-5 h-entry">
+    <div class="card-body">
+      <div class="mb-2 d-flex flex-wrap">
+        <span class="badge badge-primary"><a class="badge-link p-category" href="https://joeross.me/categories/links/">Links</a></span>
+      </div>
+      <div class="post-content e-content">
+<p>Facebook has been caught with its hand in this cookie jar over and over again. It&rsquo;s like Zuckerberg doesn&rsquo;t think anyone outside the company can&hellip; read computer code:</p>
+<blockquote>
+<p>The most recent version of Meta AI, a companion app for its line of smart glasses, strips out the unactivated software components that powered the system Meta internally called NameTag. The version published the day of WIRED’s report included several code libraries explicitly named for face recognition. Friday’s release includes none of them.</p>
+</blockquote>
+<p><a href="https://www.wired.com/story/meta-removes-face-recognition-code-meta-ai-app-smart-glasses/">🔗 <em>wired.com</em></a></p>
+
+        
+      </div>
+      </div>
+      <div class="post-meta-container">
+        <a href="https://joeross.me/2026/06/09/facebook-has-been-caught-with.html" class="u-url">
+          <span class="post-meta"><time class="dt-published" datetime="2026-06-09T01:52:02-04:00">Jun 9, 2026</time></span>
+        </a>
+        <div class="px-2 d-flex social-icons">
+            <a class="icon-link no-under" href="https://bsky.app/profile/did:plc:xxqlinj6dvgaz6grpxrvugj7/post/3mntiziowja25" target="_blank" rel="noopener" aria-label="This post on Bluesky"><i class="bi bi-bluesky" aria-hidden="true"></i></a>
+            <a class="icon-link no-under" href="https://tumblr.joeross.me/818921495737827328" target="_blank" rel="noopener" aria-label="This post on Tumblr"><svg width="1rem" height="1rem" viewBox="-4 0 20 20" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false"><path d="M11.00148,15.975 L12,18.827 C11.622944,19.358 9.91209,19.973 8.376708,19.998 C3.82592,20.073 2.088955,16.895 2.088955,14.657 L2.088955,8 L0,8 L0,5.539 C3.169989,4.445 3.931413,1.708 4.110018,0.149 C4.122552,0.042 4.210288,0 4.261467,0 L7.311341,0 L7.311341,5 L11.489251,5 L11.489251,8 L7.311341,8 L7.311341,14.349 C7.311341,15.195 7.646619,16.363 9.318827,16.32 C9.873444,16.307 10.612934,16.152 11.00148,15.975" fill="currentColor"/></svg></a>
+        </div>
+      </div>
+    </div>
+  </article>
+  <article class="card Links mb-5 h-entry">
+    <div class="card-body">
+      <div class="mb-2 d-flex flex-wrap">
+        <span class="badge badge-primary"><a class="badge-link p-category" href="https://joeross.me/categories/links/">Links</a></span>
+      </div>
+      <div class="post-content e-content">
+<p>Mike Masnick of <em>Techdirt</em>:</p>
+<blockquote>
+<p>But at a time when the Supreme Court keeps telling us we shouldn&rsquo;t believe that they make decisions on partisan grounds, it sure would help if they actually stopped doing things differently depending on the partisan valence of each case &ndash; something Alito seems to do quite regularly.</p>
+</blockquote>
+<p>Absolutely right.</p>
+<p><a href="https://www.techdirt.com/2026/05/19/alito-helped-normalize-unreasoned-shadow-docket-orders-now-hes-mad-about-one/">🔗 <em>techdirt.com</em></a></p>
+
+        
+      </div>
+      </div>
+      <div class="post-meta-container">
+        <a href="https://joeross.me/2026/05/20/mike-masnick-of-techdirt-but.html" class="u-url">
+          <span class="post-meta"><time class="dt-published" datetime="2026-05-20T03:24:16-04:00">May 20, 2026</time></span>
+        </a>
+        <div class="px-2 d-flex social-icons">
+            <a class="icon-link no-under" href="https://bsky.app/profile/did:plc:xxqlinj6dvgaz6grpxrvugj7/post/3mmbevgr77i2b" target="_blank" rel="noopener" aria-label="This post on Bluesky"><i class="bi bi-bluesky" aria-hidden="true"></i></a>
+            <a class="icon-link no-under" href="https://www.threads.com/@joeross.me/post/DYjVLA5lcDD" target="_blank" rel="noopener" aria-label="This post on Threads"><i class="bi bi-threads" aria-hidden="true"></i></a>
+            <a class="icon-link no-under" href="https://tumblr.joeross.me/817115401330835456" target="_blank" rel="noopener" aria-label="This post on Tumblr"><svg width="1rem" height="1rem" viewBox="-4 0 20 20" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false"><path d="M11.00148,15.975 L12,18.827 C11.622944,19.358 9.91209,19.973 8.376708,19.998 C3.82592,20.073 2.088955,16.895 2.088955,14.657 L2.088955,8 L0,8 L0,5.539 C3.169989,4.445 3.931413,1.708 4.110018,0.149 C4.122552,0.042 4.210288,0 4.261467,0 L7.311341,0 L7.311341,5 L11.489251,5 L11.489251,8 L7.311341,8 L7.311341,14.349 C7.311341,15.195 7.646619,16.363 9.318827,16.32 C9.873444,16.307 10.612934,16.152 11.00148,15.975" fill="currentColor"/></svg></a>
+        </div>
+      </div>
+    </div>
+  </article>
+  <article class="card Links mb-5 h-entry">
+    <div class="card-body">
+      <div class="mb-2 d-flex flex-wrap">
+        <span class="badge badge-primary"><a class="badge-link p-category" href="https://joeross.me/categories/links/">Links</a></span>
+      </div>
+      <div class="post-content e-content">
+<p>Paul McCartney, in an interview by <em>The Rest is History</em>&rsquo;s Tom Holland:</p>
+<blockquote>
+<p>You would know certain chords. And then someone would know an extra cord. So you would go to his house and learn this extra cord, and you&rsquo;d build up your knowledge through things like that.</p>
+</blockquote>
+<p>It’s wild to find out that Paul McCartney and I learned how to play guitar in basically the same way.</p>
+<p><a href="https://overcast.fm/+ABClHgREOPE">🔗 <em>overcast.fm</em></a></p>
+
+        
+      </div>
+      </div>
+      <div class="post-meta-container">
+        <a href="https://joeross.me/2026/05/17/paul-mccartney-in-an-interview.html" class="u-url">
+          <span class="post-meta"><time class="dt-published" datetime="2026-05-17T16:29:09-04:00">May 17, 2026</time></span>
+        </a>
+        <div class="px-2 d-flex social-icons">
+            <a class="icon-link no-under" href="https://bsky.app/profile/did:plc:xxqlinj6dvgaz6grpxrvugj7/post/3mm37cggvpw2z" target="_blank" rel="noopener" aria-label="This post on Bluesky"><i class="bi bi-bluesky" aria-hidden="true"></i></a>
+            <a class="icon-link no-under" href="https://www.threads.com/@joeross.me/post/DYdAfuPEk2K" target="_blank" rel="noopener" aria-label="This post on Threads"><i class="bi bi-threads" aria-hidden="true"></i></a>
+            <a class="icon-link no-under" href="https://tumblr.joeross.me/816892936162836480" target="_blank" rel="noopener" aria-label="This post on Tumblr"><svg width="1rem" height="1rem" viewBox="-4 0 20 20" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false"><path d="M11.00148,15.975 L12,18.827 C11.622944,19.358 9.91209,19.973 8.376708,19.998 C3.82592,20.073 2.088955,16.895 2.088955,14.657 L2.088955,8 L0,8 L0,5.539 C3.169989,4.445 3.931413,1.708 4.110018,0.149 C4.122552,0.042 4.210288,0 4.261467,0 L7.311341,0 L7.311341,5 L11.489251,5 L11.489251,8 L7.311341,8 L7.311341,14.349 C7.311341,15.195 7.646619,16.363 9.318827,16.32 C9.873444,16.307 10.612934,16.152 11.00148,15.975" fill="currentColor"/></svg></a>
+        </div>
+      </div>
+    </div>
+  </article>
+  <article class="card Links mb-5 h-entry">
+    <div class="card-body">
+      <div class="mb-2 d-flex flex-wrap">
+        <span class="badge badge-primary"><a class="badge-link p-category" href="https://joeross.me/categories/links/">Links</a></span>
+      </div>
+      <div class="post-content e-content">
+<p>Jeremy Yurow, writing at <em>Courthouse News Service</em> about Hawaii&rsquo;s new &ldquo;anti-<em>Citizens United</em>&rdquo; law:</p>
+<blockquote>
+<p>The bill takes aim at the U.S. Supreme Court’s 2010 Citizens United v. Federal Election Commission ruling, which allowed corporations to spend unlimited amounts of money in elections. Lawmakers, drawing from a legal theory developed by the Center for American Progress, argued that because states create corporations and grant them their powers, Hawaii could simply decline to grant corporations the power to spend in elections.</p>
+</blockquote>
+<p>You love to see it.</p>
+<p><a href="https://www.courthousenews.com/hawaii-legislature-passes-first-in-nation-bill-targeting-citizens-united-ruling/">🔗 <em>courthousenews.com</em></a></p>
+
+        
+      </div>
+      </div>
+      <div class="post-meta-container">
+        <a href="https://joeross.me/2026/05/16/jeremy-yurow-writing-at-courthouse.html" class="u-url">
+          <span class="post-meta"><time class="dt-published" datetime="2026-05-16T20:20:41-04:00">May 16, 2026</time></span>
+        </a>
+        <div class="px-2 d-flex social-icons">
+            <a class="icon-link no-under" href="https://bsky.app/profile/did:plc:xxqlinj6dvgaz6grpxrvugj7/post/3mlz3r552og23" target="_blank" rel="noopener" aria-label="This post on Bluesky"><i class="bi bi-bluesky" aria-hidden="true"></i></a>
+            <a class="icon-link no-under" href="https://tumblr.joeross.me/816816886448848896" target="_blank" rel="noopener" aria-label="This post on Tumblr"><svg width="1rem" height="1rem" viewBox="-4 0 20 20" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false"><path d="M11.00148,15.975 L12,18.827 C11.622944,19.358 9.91209,19.973 8.376708,19.998 C3.82592,20.073 2.088955,16.895 2.088955,14.657 L2.088955,8 L0,8 L0,5.539 C3.169989,4.445 3.931413,1.708 4.110018,0.149 C4.122552,0.042 4.210288,0 4.261467,0 L7.311341,0 L7.311341,5 L11.489251,5 L11.489251,8 L7.311341,8 L7.311341,14.349 C7.311341,15.195 7.646619,16.363 9.318827,16.32 C9.873444,16.307 10.612934,16.152 11.00148,15.975" fill="currentColor"/></svg></a>
+        </div>
+      </div>
+    </div>
+  </article>
+  <article class="card Links mb-5 h-entry">
+    <div class="card-body">
+      <div class="mb-2 d-flex flex-wrap">
+        <span class="badge badge-primary"><a class="badge-link p-category" href="https://joeross.me/categories/links/">Links</a></span>
+      </div>
+      <div class="post-content e-content">
+<p>Matthew Haughey, who has a masters degree in soil chemistry, writes about why some farms plant red clover in the spring.</p>
+<p>Haughey jokingly <em>swears</em> he’s fun at parties, but people with specialized science knowledge are precisely the folks I <em>want</em> to talk to at parties.</p>
+<p><a href="https://a.wholelottanothing.org/why-do-oregon-farms-plant-red-clover-every-spring/">🔗 <em>a.wholelottanothing.org</em></a></p>
+
+        
+      </div>
+      </div>
+      <div class="post-meta-container">
+        <a href="https://joeross.me/2026/05/11/matthew-haughey-who-has-a.html" class="u-url">
+          <span class="post-meta"><time class="dt-published" datetime="2026-05-11T02:52:03-04:00">May 11, 2026</time></span>
+        </a>
+        <div class="px-2 d-flex social-icons">
+            <a class="icon-link no-under" href="https://bsky.app/profile/did:plc:xxqlinj6dvgaz6grpxrvugj7/post/3mlkos6ay7z2p" target="_blank" rel="noopener" aria-label="This post on Bluesky"><i class="bi bi-bluesky" aria-hidden="true"></i></a>
+            <a class="icon-link no-under" href="https://www.threads.com/@joeross.me/post/DYMGGzTll5P" target="_blank" rel="noopener" aria-label="This post on Threads"><i class="bi bi-threads" aria-hidden="true"></i></a>
+            <a class="icon-link no-under" href="https://tumblr.joeross.me/816297899114774528" target="_blank" rel="noopener" aria-label="This post on Tumblr"><svg width="1rem" height="1rem" viewBox="-4 0 20 20" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false"><path d="M11.00148,15.975 L12,18.827 C11.622944,19.358 9.91209,19.973 8.376708,19.998 C3.82592,20.073 2.088955,16.895 2.088955,14.657 L2.088955,8 L0,8 L0,5.539 C3.169989,4.445 3.931413,1.708 4.110018,0.149 C4.122552,0.042 4.210288,0 4.261467,0 L7.311341,0 L7.311341,5 L11.489251,5 L11.489251,8 L7.311341,8 L7.311341,14.349 C7.311341,15.195 7.646619,16.363 9.318827,16.32 C9.873444,16.307 10.612934,16.152 11.00148,15.975" fill="currentColor"/></svg></a>
+        </div>
+      </div>
+    </div>
+  </article>
+  <article class="card Links mb-5 h-entry">
+    <div class="card-body">
+      <div class="mb-2 d-flex flex-wrap">
+        <span class="badge badge-primary"><a class="badge-link p-category" href="https://joeross.me/categories/links/">Links</a></span>
+      </div>
+      <div class="post-content e-content">
+<blockquote>
+<p>Click any linked term inside an article to load its entry. New topics are documented at the moment of first access. Use the Stumble button in the header to navigate to a random existing article.</p>
+</blockquote>
+<p><a href="https://halupedia.com/hallucinopedia">🔗 Hallucinopedia — Hallucinopedia</a></p>
+
+        
+      </div>
+      </div>
+      <div class="post-meta-container">
+        <a href="https://joeross.me/2026/05/07/click-any-linked-term-inside.html" class="u-url">
+          <span class="post-meta"><time class="dt-published" datetime="2026-05-07T00:25:10-04:00">May 7, 2026</time></span>
+        </a>
+        <div class="px-2 d-flex social-icons">
+            <a class="icon-link no-under" href="https://bsky.app/profile/did:plc:xxqlinj6dvgaz6grpxrvugj7/post/3mlctuau3pe23" target="_blank" rel="noopener" aria-label="This post on Bluesky"><i class="bi bi-bluesky" aria-hidden="true"></i></a>
+            <a class="icon-link no-under" href="https://tumblr.joeross.me/816015372466683904" target="_blank" rel="noopener" aria-label="This post on Tumblr"><svg width="1rem" height="1rem" viewBox="-4 0 20 20" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false"><path d="M11.00148,15.975 L12,18.827 C11.622944,19.358 9.91209,19.973 8.376708,19.998 C3.82592,20.073 2.088955,16.895 2.088955,14.657 L2.088955,8 L0,8 L0,5.539 C3.169989,4.445 3.931413,1.708 4.110018,0.149 C4.122552,0.042 4.210288,0 4.261467,0 L7.311341,0 L7.311341,5 L11.489251,5 L11.489251,8 L7.311341,8 L7.311341,14.349 C7.311341,15.195 7.646619,16.363 9.318827,16.32 C9.873444,16.307 10.612934,16.152 11.00148,15.975" fill="currentColor"/></svg></a>
+        </div>
+      </div>
+    </div>
+  </article>
+        </div>
+
+        <nav class="pagination" aria-label="Pagination">
+          <a class="nav-link boxy p-3" href="https://joeross.me/page/2/">Older <i class="bi bi-arrow-right" aria-hidden="true"></i></a>
+        </nav>
+
+        <section class="card mb-5" id="what-changed" aria-labelledby="what-changed-title">
+          <div class="card-body">
+            <h2 class="card-title" id="what-changed-title">What changed in this demo</h2>
+            <p>This page recreates the current joeross.me look — same layout, typography, colors, cards, and recent posts — with the proposed code fixes applied underneath:</p>
+            <ol>
+              <li><strong>Heading order:</strong> one <code>&lt;h1&gt;</code> (site title); post titles are <code>&lt;h2&gt;</code>; category badges and dates are no longer headings.</li>
+              <li><strong>Landmarks &amp; skip link:</strong> <code>header</code>, <code>nav</code>, <code>main</code>, <code>aside</code>, plus “Skip to content” first in the tab order.</li>
+              <li><strong>Microformats completed:</strong> <code>h-feed</code>/<code>h-entry</code> with <code>p-name</code>, <code>p-category</code>, <code>e-content</code>, <code>u-url</code>, and an <code>h-card</code> with <code>u-photo</code>/<code>p-note</code>; ISO 8601 <code>datetime</code> values.</li>
+              <li><strong>Images:</strong> meaningful poster alt text (not “…”), <code>loading="lazy"</code>, <code>decoding="async"</code>, and width/height to prevent layout shift.</li>
+              <li><strong>Head:</strong> charset, description, canonical, Open Graph, feed autodiscovery, and <code>fediverse:creator</code> in <code>&lt;head&gt;</code> instead of the body.</li>
+              <li><strong>Accessible names:</strong> webring arrows, social/cross-post icons, and the search box all have real labels; no empty hidden links.</li>
+              <li><strong>Webring bar:</strong> CSS animation instead of <code>&lt;marquee&gt;</code>, pauses on hover, off under reduced-motion.</li>
+              <li><strong>Listening card:</strong> space reserved so the sidebar doesn’t jump when tracks load.</li>
+            </ol>
+            <p>Compatibility: every change is a template override or custom CSS — no forked theme, plug-in hook loops (<code>plugins_css</code>/<code>plugins_js</code>/<code>plugins_html</code>) preserved, Hugo 0.91-compatible syntax only. See <code>templates/</code> in the <a href="https://github.com/joeross/joeross-me-demo">repo</a>.</p>
+          </div>
+        </section>
+      </main>
+
+      <aside class="col-3 d-none d-xl-block pt-3" id="meta" aria-label="Sidebar">
+        <div class="sticky-sidebar">
+          <form class="input-group" role="search" action="https://joeross.me/search/" method="get">
+            <label class="visually-hidden" for="sidebar-search">Search joeross.me</label>
+            <input type="search" class="form-control" name="q" id="sidebar-search" placeholder="Search...">
+            <button class="btn btn-primary" type="submit" aria-label="Search"><i class="bi bi-search" aria-hidden="true"></i></button>
+          </form>
+          <div class="archive_categories mt-4">
+            <h2>Categories</h2>
+            <div class="mb-2 d-flex flex-wrap chip-row">
+      <a class="btn btn-primary btn-sm no-under font-weight-bold" href="https://joeross.me/categories/links/">Links</a>
+      <a class="btn btn-primary btn-sm no-under font-weight-bold" href="https://joeross.me/categories/status/">Status</a>
+      <a class="btn btn-primary btn-sm no-under font-weight-bold" href="https://joeross.me/categories/movies/">Movies</a>
+      <a class="btn btn-primary btn-sm no-under font-weight-bold" href="https://joeross.me/categories/notes/">Notes</a>
+      <a class="btn btn-primary btn-sm no-under font-weight-bold" href="https://joeross.me/categories/essays/">Essays</a>
+      <a class="btn btn-primary btn-sm no-under font-weight-bold" href="https://joeross.me/categories/law/">Law</a>
+      <a class="btn btn-primary btn-sm no-under font-weight-bold" href="https://joeross.me/categories/music/">Music</a>
+      <a class="btn btn-primary btn-sm no-under font-weight-bold" href="https://joeross.me/categories/articles/">Articles</a>
+            </div>
+          </div>
+          <div class="archive_years mt-4 mb-4">
+            <h2>Archives</h2>
+            <div class="mb-2 d-flex flex-wrap chip-row">
+      <a class="btn btn-primary btn-sm no-under font-weight-bold" href="https://joeross.me/archive#2012">2012</a>
+      <a class="btn btn-primary btn-sm no-under font-weight-bold" href="https://joeross.me/archive#2013">2013</a>
+      <a class="btn btn-primary btn-sm no-under font-weight-bold" href="https://joeross.me/archive#2014">2014</a>
+      <a class="btn btn-primary btn-sm no-under font-weight-bold" href="https://joeross.me/archive#2015">2015</a>
+      <a class="btn btn-primary btn-sm no-under font-weight-bold" href="https://joeross.me/archive#2016">2016</a>
+      <a class="btn btn-primary btn-sm no-under font-weight-bold" href="https://joeross.me/archive#2017">2017</a>
+      <a class="btn btn-primary btn-sm no-under font-weight-bold" href="https://joeross.me/archive#2020">2020</a>
+      <a class="btn btn-primary btn-sm no-under font-weight-bold" href="https://joeross.me/archive#2021">2021</a>
+      <a class="btn btn-primary btn-sm no-under font-weight-bold" href="https://joeross.me/archive#2023">2023</a>
+      <a class="btn btn-primary btn-sm no-under font-weight-bold" href="https://joeross.me/archive#2024">2024</a>
+      <a class="btn btn-primary btn-sm no-under font-weight-bold" href="https://joeross.me/archive#2025">2025</a>
+      <a class="btn btn-primary btn-sm no-under font-weight-bold" href="https://joeross.me/archive#2026">2026</a>
+            </div>
+          </div>
+          <h2 class="mt-4"><a class="no-under" href="https://last.fm/user/joerossFM" target="_blank" rel="noopener">Listening <i class="bi bi-arrow-up-right-square-fill" aria-hidden="true"></i></a></h2>
+  <div class="card listening-card">
+    <div class="album-info">
+      <img src="https://joeross.me/img/note.png" alt="" class="album-art" width="100" height="100" loading="lazy" decoding="async">
+      <div class="card-body text-center p-2">
+        <p class="listening-title"></p>
+        <p class="text-muted mb-0 listening-artist"></p>
+      </div>
+    </div>
+  </div>
+        </div>
+      </aside>
+    </div>
+  </div>
 </body>
 </html>
