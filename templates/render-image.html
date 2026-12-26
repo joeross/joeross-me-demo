@@ -1,0 +1,8 @@
+{{/* layouts/_default/_markup/render-image.html — Hugo image render hook.
+     Applies lazy loading + async decoding to Markdown images site-wide,
+     without editing any posts. Alt text comes from the Markdown alt;
+     empty alt stays empty (decorative) instead of becoming alt="...". */}}
+<img src="{{ .Destination | safeURL }}"
+     alt="{{ .Text }}"
+     {{ with .Title }}title="{{ . }}"{{ end }}
+     loading="lazy" decoding="async">
